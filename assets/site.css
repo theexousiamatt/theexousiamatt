@@ -413,3 +413,19 @@ header.site-header:has(.copy-email:is(:hover,:focus-visible)) .copy-email::after
 #header-theme-toggle::after{content:attr(aria-label);position:absolute;bottom:calc(50% + 6px);left:50%;transform:translateX(-50%);padding:3px 9px;border-radius:99px;background:#222;color:#fff;font:500 11px/14px var(--font);letter-spacing:normal;text-transform:none;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 120ms;z-index:20}
 #header-theme-toggle:focus-visible::after{opacity:1;visibility:visible}
 @media(hover:hover){#header-theme-toggle:hover::after{opacity:1;visibility:visible}}
+
+/* Visual-only gallery and native modal artwork viewer. */
+.gallery-tile{display:block;width:100%;padding:0;border:0;background:var(--card);break-inside:avoid;margin:0 0 8px;cursor:zoom-in;overflow:hidden}
+.gallery-tile img{display:block;width:100%;height:auto}
+.gallery-tile:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.gallery-lightbox{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:rgba(10,10,10,.96);color:white;overflow:auto}
+.gallery-lightbox[open]{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;padding:56px 12px 24px;box-sizing:border-box}
+.gallery-lightbox::backdrop{background:#0f0f0f}
+.gallery-lightbox figure{margin:0;min-width:0;text-align:center;pointer-events:none}
+.gallery-lightbox figure img{display:block;max-width:100%;max-height:78dvh;width:auto;height:auto;margin:auto;object-fit:contain;pointer-events:auto}
+.gallery-lightbox figcaption{font-size:12px;margin-top:12px;color:#ccc}
+.gallery-lightbox button{background:transparent;color:white;border:0;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center}
+.gallery-lightbox button:focus-visible{outline:1px solid white}
+.gallery-lightbox .pixel-icon{width:24px;height:24px}
+.gallery-close{position:absolute;right:16px;top:12px}
+@media(max-width:620px){.gallery-lightbox[open]{grid-template-columns:44px minmax(0,1fr) 44px;gap:0;padding-inline:0}.gallery-lightbox figure img{max-height:72dvh}}
