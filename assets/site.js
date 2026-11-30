@@ -160,13 +160,27 @@ function renderHome(){
 
 }
 function renderArchive(){
-  root.innerHTML='<main id="main-content" tabindex="-1" class="archive-page">'+
-    '<div class="archive-head"><h1>Archive</h1><label class="archive-density"><span>Columns</span>'+
-    '<select aria-label="Archive columns"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div>'+
-    '<section class="archive-grid" aria-label="Archive projects">'+projects.map((p,i)=>card(p,'archive',i)).join('')+'</section></main>';
+  document.title='Gallery — Matthew Exousia®';
+  const seen=new Set();
+  const items=projects.flatMap(p=>[...(p.gallery||[]),...(p.cover?[{src:p.cover,caption:p.coverAlt||p.title}]:[])].map(item=>({...item,title:p.title}))).filter(item=>item.src&&!seen.has(item.src)&&seen.add(item.src));
+  root.innerHTML='<main id="main-content" tabindex="-1" class="archive-page"><div class="archive-head"><h1>Gallery</h1><label class="archive-density"><span>Columns</span><select aria-label="Gallery columns"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div><section class="archive-grid" aria-label="Design gallery">'+items.map((item,i)=>'<button type="button" class="gallery-tile" data-art="'+i+'" aria-label="View '+clean(item.caption||item.title)+'">'+img(item.src,item.caption||item.title,'loading="lazy" decoding="async"')+'</button>').join('')+'</section></main>';
   const grid=root.querySelector('.archive-grid');
   const density=root.querySelector('select');
   density.addEventListener('change',()=>grid.style.setProperty('--archive-columns',density.value));
+  const dialog=document.createElement('dialog');
+  dialog.className='gallery-lightbox';
+  dialog.setAttribute('aria-label','Artwork preview');
+  dialog.innerHTML='<button type="button" class="gallery-close" aria-label="Close preview">'+pixelIcon('close')+'</button><button type="button" class="gallery-prev" aria-label="Previous artwork">'+pixelIcon('left')+'</button><figure><img alt=""><figcaption aria-live="polite"></figcaption></figure><button type="button" class="gallery-next" aria-label="Next artwork">'+pixelIcon('right')+'</button>';
+  document.body.append(dialog);
+  let current=0, trigger=null;
+  const show=i=>{current=(i+items.length)%items.length;const item=items[current];const image=dialog.querySelector('img');image.src=item.src;image.alt=item.caption||item.title;dialog.querySelector('figcaption').textContent=item.title+' — '+(item.caption||'Design study')+' · '+(current+1)+' / '+items.length;};
+  grid.addEventListener('click',event=>{const tile=event.target.closest('[data-art]');if(!tile)return;trigger=tile;show(Number(tile.dataset.art));dialog.showModal();document.body.classList.add('locked');dialog.querySelector('.gallery-close').focus();});
+  dialog.querySelector('.gallery-close').onclick=()=>dialog.close();
+  dialog.querySelector('.gallery-prev').onclick=()=>show(current-1);
+  dialog.querySelector('.gallery-next').onclick=()=>show(current+1);
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+  dialog.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();show(current+(event.key==='ArrowLeft'?-1:1));}});
+  dialog.addEventListener('close',()=>{document.body.classList.remove('locked');trigger?.focus({preventScroll:true});});
 }
 function renderCase(p){
   const next=projects[(projects.indexOf(p)+1)%projects.length];
@@ -290,9 +304,10 @@ document.addEventListener('keydown',event=>{
   }
 });
 const path=location.pathname.replace(/\/index\.html$/,'/').replace(/\/+$/,'')||'/';
-if(path==='/archive')renderArchive();
+if(path==='/archive'||path==='/gallery')renderArchive();
 else if(path.startsWith('/projects/')){const slug=path.split('/')[2];const p=findProject(slug);if(p)renderCase(p);else {renderArchive();document.title='Project not found — Matthew Exousia®';}}
 else renderHome();
+document.querySelectorAll('a[href="/archive/"]').forEach(link=>{link.textContent='GALLERY';});
 enhanceMaskedRollovers();
 })();
 
