@@ -162,7 +162,7 @@ function renderHome(){
 function renderArchive(){
   document.title='Gallery — Matthew Exousia®';
   const seen=new Set();
-  const items=projects.flatMap(p=>[...(p.gallery||[]),...(p.cover?[{src:p.cover,caption:p.coverAlt||p.title}]:[])].map(item=>({...item,title:p.title}))).filter(item=>item.src&&!seen.has(item.src)&&seen.add(item.src));
+  const items=projects.flatMap(p=>[...(p.gallery||[]),...(p.cover?[{src:p.cover,caption:p.coverAlt||p.title}]:[])].map(item=>({...item,title:p.title}))).filter(item=>item.src&&(item.title!=='Tiana Gift Shop'||item.src==='/media/tiana-editorial.svg')&&!seen.has(item.src)&&seen.add(item.src));
   root.innerHTML='<main id="main-content" tabindex="-1" class="archive-page"><div class="archive-head"><h1>Gallery</h1><label class="archive-density"><span>Columns</span><select aria-label="Gallery columns"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div><section class="archive-grid" aria-label="Design gallery">'+items.map((item,i)=>'<button type="button" class="gallery-tile" data-art="'+i+'" aria-label="View '+clean(item.caption||item.title)+'">'+img(item.src,item.caption||item.title,'loading="lazy" decoding="async"')+'</button>').join('')+'</section></main>';
   const grid=root.querySelector('.archive-grid');
   const density=root.querySelector('select');
