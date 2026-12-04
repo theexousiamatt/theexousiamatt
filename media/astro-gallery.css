@@ -1,0 +1,34 @@
+/* AstroPSD portfolio update — scoped styles only. Preserves the current site theme. */
+.work-gallery .project-card { min-width:0; }
+.work-gallery .project-open { display:block; color:inherit; text-decoration:none; cursor:zoom-in; }
+.work-gallery .project-preview { isolation:isolate; background: var(--video, #d5d5d5); }
+.work-gallery .project-preview::after { display:none; }
+.work-gallery .project-video { width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0; border-radius:inherit; background:var(--video, #d5d5d5); }
+.work-gallery .project-preview-overlay { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,transparent 38%,rgba(0,0,0,.22)); opacity:.38; pointer-events:none; transition:opacity .35s ease; }
+.work-gallery .project-play { position:absolute; z-index:2; left:50%; top:50%; transform:translate(-50%,-45%) scale(.92); display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid rgba(255,255,255,.5); background:rgba(18,18,18,.48); box-shadow:0 12px 35px rgba(0,0,0,.14); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding:11px 16px; border-radius:100px; color:#fff; font-size:12px; font-weight:500; white-space:nowrap; opacity:0; transition:opacity .35s ease, transform .4s cubic-bezier(.22,1,.36,1); pointer-events:none; }
+.work-gallery .project-play svg { display:block; width:13px; height:13px; fill:currentColor; }
+@media(hover:hover) { .work-gallery .project-open:hover .project-play, .work-gallery .project-open:focus-visible .project-play { opacity:1; transform:translate(-50%,-50%) scale(1); } .work-gallery .project-open:hover .project-preview-overlay { opacity:1; } .work-gallery .project-open:hover .project-video { transform:scale(1.025); } .work-gallery .project-video { transition:transform .65s cubic-bezier(.22,1,.36,1); } }
+@media(hover:none) { .work-gallery .project-play { opacity:.94; top:auto; bottom:16px; left:16px; transform:none; padding:8px 11px; } .work-gallery .project-play span { display:none; } .work-gallery .project-play svg { width:12px; height:12px; } }
+.work-gallery .project-open:focus-visible { outline:2px solid var(--violet,#3917ff); outline-offset:4px; border-radius:5px; }
+.work-gallery .project-details strong { color:var(--ink); }
+.astro-lightbox { border:0; padding:0; overflow:hidden; position:fixed; inset:0; width:min(1420px,calc(100vw - 40px)); max-width:none; max-height:calc(100dvh - 36px); height:auto; border-radius:12px; background:#0a0a0a; color:#fff; box-shadow:0 30px 120px rgba(0,0,0,.45); }
+.astro-lightbox::backdrop { background:rgba(0,0,0,.84); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.astro-lightbox[open] { animation:astro-lightbox-in .35s cubic-bezier(.2,.8,.2,1) both; }
+.astro-lightbox-head { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; gap:24px; }
+.astro-lightbox-name { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.astro-lightbox-name strong { display:block; font-size:14px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.astro-lightbox-name span { color:#aaa; font-size:12px; }
+.astro-lightbox-close { flex:0 0 auto; width:36px; height:36px; border:1px solid rgba(255,255,255,.2); color:#fff; background:rgba(255,255,255,.09); border-radius:50%; display:grid; place-items:center; padding:0; cursor:pointer; transition:background .2s ease; }
+.astro-lightbox-close:hover { background:rgba(255,255,255,.22); }
+.astro-lightbox-close svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.7; fill:none; }
+.astro-lightbox-player-wrap { background:#000; max-height:calc(100dvh - 110px); display:grid; place-items:center; }
+.astro-lightbox-player { display:block; max-height:calc(100dvh - 110px); width:100%; aspect-ratio:16/9; object-fit:contain; background:#000; }
+.astro-lightbox-close:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@keyframes astro-lightbox-in { from { opacity:0; transform:translateY(15px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media(max-width:760px) { .astro-lightbox { width:calc(100vw - 20px); max-height:calc(100dvh - 20px); border-radius:8px; } .astro-lightbox-head { padding:14px; } .astro-lightbox-player { max-height:calc(100dvh - 92px); } .astro-lightbox-player-wrap { max-height:calc(100dvh - 92px); } }
+@media(prefers-reduced-motion:reduce) { .astro-lightbox[open] { animation:none!important; } .work-gallery .project-video, .work-gallery .project-play { transition:none!important; } }
+
+.work-gallery { max-width: none; padding-inline: 24px; }
+@media (max-width: 760px) {
+  .work-gallery { padding-inline: 12px; }
+}

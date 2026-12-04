@@ -1,16 +1,35 @@
-.testimonial-quotes { display: grid; }
-.testimonial-quotes blockquote { grid-area: 1 / 1; align-self: end; transition: opacity .35s, transform .35s; }
-.testimonial-quotes [aria-hidden="true"] { opacity: 0; visibility: hidden; transform: translateY(5px); }
+.testimonials {
+  align-items: start;
+  min-height: 0;
+}
+.testimonials h2 { align-self: start; margin-top: 56px; }
+.testimonials .quote-column { padding-top: 0; }
+.testimonials .quote-mark {
+  position: static;
+  transform: none;
+  width: max-content;
+  font-size: 96px;
+  line-height: .85;
+  height: 46px;
+  margin-bottom: 10px;
+}
+.testimonial-quotes {
+  display: flow-root;
+  overflow: hidden;
+  margin-bottom: 20px;
+  overflow-anchor: none;
+}
+.quote-body .testimonial-quotes blockquote { margin: 0; }
+.testimonial-quotes [aria-hidden="true"] { display: none; }
 #quote-rads { text-transform: none; }
 #quote-rads p { margin: 0; }
 #quote-rads p + p { margin-top: .8em; }
 .testimonial-people button { cursor: pointer; border: 0; font-family: inherit; }
 .other-person .person-details { display: none; }
 .rotation-toggle { background: transparent; color: inherit; width: 32px; height: 36px; }
-@media (max-width: 600px) {
+@media (max-width: 760px) {
+  .testimonials h2 { align-self: center; margin-top: 0; }
+  .testimonials .quote-mark { margin: 24px auto 8px; font-size: 78px; height: 37px; }
+  .testimonial-quotes { margin-bottom: 17px; }
   .testimonial-people { flex-wrap: wrap; }
-  .testimonial-quotes blockquote { align-self: center; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .testimonial-quotes blockquote { transition: none; }
 }
