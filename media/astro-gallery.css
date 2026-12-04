@@ -28,4 +28,4 @@
 @media(max-width:760px) { .astro-lightbox { width:calc(100vw - 20px); max-height:calc(100dvh - 20px); border-radius:8px; } .astro-lightbox-head { padding:14px; } .astro-lightbox-player { max-height:calc(100dvh - 92px); } .astro-lightbox-player-wrap { max-height:calc(100dvh - 92px); } }
 @media(prefers-reduced-motion:reduce) { .astro-lightbox[open] { animation:none!important; } .work-gallery .project-video, .work-gallery .project-play { transition:none!important; } }
 
-.work-gallery { max-width: none; padding-inline: 12px; }
+.work-gallery { max-width: none; padding-inline: 12px; column-gap: 12px; }
