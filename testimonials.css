@@ -1,0 +1,17 @@
+.testimonial-quotes { display: grid; }
+.testimonial-quotes blockquote { grid-area: 1 / 1; align-self: end; transition: opacity .35s, transform .35s; }
+.testimonial-quotes [aria-hidden="true"] { opacity: 0; visibility: hidden; transform: translateY(5px); }
+#quote-rads { text-transform: none; }
+#quote-rads p { margin: 0; }
+#quote-rads p + p { margin-top: .8em; }
+.testimonial-people button { cursor: pointer; border: 0; font-family: inherit; }
+.other-person .person-details { display: none; }
+.person-initial { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; background: #504475; }
+.rotation-toggle { background: transparent; color: inherit; width: 32px; height: 36px; }
+@media (max-width: 600px) {
+  .testimonial-people { flex-wrap: wrap; }
+  .testimonial-quotes blockquote { align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-quotes blockquote { transition: none; }
+}
