@@ -6,7 +6,6 @@
 #quote-rads p + p { margin-top: .8em; }
 .testimonial-people button { cursor: pointer; border: 0; font-family: inherit; }
 .other-person .person-details { display: none; }
-.person-initial { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; background: #504475; }
 .rotation-toggle { background: transparent; color: inherit; width: 32px; height: 36px; }
 @media (max-width: 600px) {
   .testimonial-people { flex-wrap: wrap; }
