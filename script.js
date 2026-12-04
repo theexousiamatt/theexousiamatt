@@ -1,8 +1,10 @@
 
 (function () {
   "use strict";
-  // Replace these empty strings with Astro's confirmed links before opening bookings.
-  const SETTINGS = { bookingUrl: "", xUrl: "", linkedInUrl: "" };
+  const SETTINGS = {
+    bookingUrl: "https://cal.com/astropsds-knsblt/30min",
+    xUrl: "https://x.com/astropsds?s=11",
+  };
   const root = document.documentElement;
   const dialog = document.getElementById("contactDialog");
   const toggles = document.querySelectorAll("[data-theme-toggle]");
@@ -31,8 +33,8 @@
       }
     });
   });
-  document.querySelectorAll("[data-social]").forEach(function (link) {
-    const url = link.getAttribute("data-social") === "x" ? SETTINGS.xUrl : SETTINGS.linkedInUrl;
+  document.querySelectorAll("[data-social=x]").forEach(function (link) {
+    const url = SETTINGS.xUrl;
     if (url) { link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer"; }
     else { link.removeAttribute("href"); link.setAttribute("aria-disabled","true"); link.setAttribute("title","Social profile link is being connected"); }
   });

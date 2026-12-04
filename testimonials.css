@@ -33,3 +33,19 @@
   .testimonial-quotes { margin-bottom: 17px; }
   .testimonial-people { flex-wrap: wrap; }
 }
+
+.rotation-toggle { display: grid; place-items: center; }
+.rotation-toggle::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+.rotation-toggle[data-playing="true"]::before {
+  clip-path: none;
+  background: linear-gradient(to right, currentColor 0 33%, transparent 33% 67%, currentColor 67% 100%);
+}
+
+.testimonials h2 { text-transform: none; }

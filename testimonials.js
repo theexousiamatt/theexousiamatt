@@ -50,7 +50,7 @@
 
   function setPaused(value) {
     paused = value;
-    toggle.textContent = paused ? "▶" : "Ⅱ";
+    toggle.dataset.playing = String(!paused);
     toggle.setAttribute("aria-label", paused ? "Play testimonials" : "Pause testimonials");
     schedule();
   }
